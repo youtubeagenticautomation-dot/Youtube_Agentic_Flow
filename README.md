@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CreatorAI — scene-to-scene video production
 
 CreatorAI uses hosted API providers for scripts, storyboards, scene-specific drawing programs, and narration. The browser UI and API routes are blocked until `OPENROUTER_API_KEY` is configured. `GROQ_API_KEY` is an optional additional hosted text provider. If hosted generation fails, the job reports the provider error instead of switching to a local model or generic storyboard.
@@ -65,3 +66,7 @@ The React app uses ESM CDN imports in `frontend/index.html`; no frontend package
 - `POST /api/cpu-pipeline/jobs` — start a separate CPU-rendered cartoon video using hosted APIs
 - `GET /api/cpu-pipeline/jobs/{id}` — read Animation Lab render status
 - `GET /api/cpu-pipeline/jobs/{id}/video` — stream or download its MP4
+=======
+# Youtube_Agentic_Flow
+An AI-powered, multi-tenant SaaS platform that automates YouTube channel management, content creation, video production, SEO optimization, publishing, analytics, and growth intelligence using AI-driven workflows.
+>>>>>>> origin/Develop
