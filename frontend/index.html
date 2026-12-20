@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7fb" />
+    <title>CreatorAI — Video studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./job-flow.css" />
+    <link rel="stylesheet" href="./image-fallback.css" />
+    <link rel="stylesheet" href="./cinematic.css" />
+    <link rel="stylesheet" href="./animation-lab.css" />
+    <link rel="stylesheet" href="./api-key-gate.css" />
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.182.0/examples/jsm/","react":"https://esm.sh/react@19.2.0","react-dom":"https://esm.sh/react-dom@19.2.0?external=react","react-dom/client":"https://esm.sh/react-dom@19.2.0/client?external=react","react-router-dom":"https://esm.sh/react-router-dom@6.30.1?external=react,react-dom","htm":"https://esm.sh/htm@3.1.1"}}
+    </script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="CreatorAI home"><span class="brand-mark">▶</span><span><b>creatorAI</b><small>YOUR CHANNEL, IN MOTION</small></span></a>
+        <div class="workspace-switch"><span class="avatar small">AM</span><span><b>Alex Morgan</b><small>Creator workspace</small></span><span class="chevron">⌄</span></div>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list" aria-label="Main navigation">
+          <a href="#overview" class="nav-item"><span>◫</span> Overview</a>
+          <a href="#analytics" class="nav-item"><span>⌁</span> Analytics</a>
+          <a href="#studio" class="nav-item active" data-view="studio"><span>▧</span> Content Studio <span class="nav-count">3</span></a>
+          <a href="#cinematic-studio" class="nav-item" data-view="cinematic"><span>✧</span> Cinematic Studio <span class="nav-count cinematic-new">NEW</span></a>
+          <a href="#animation-studio" class="nav-item" data-view="animation"><span>◉</span> Animation Lab <span class="nav-count">CPU</span></a>
+          <a href="#channel" class="nav-item"><span>◉</span> Channel</a>
+        </nav>
+        <p class="nav-label second-label">PREFERENCES</p>
+        <nav class="nav-list"><a href="#settings" class="nav-item"><span>⚙</span> Settings</a></nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon">?</span><b>Need a hand?</b><p>Our creator team is happy to help you get started.</p><a href="#help">Visit help center <span>↗</span></a></div>
+          <button class="profile-button"><span class="avatar">AM</span><span><b>Alex Morgan</b><small>Creator plan</small></span><span class="dots">•••</span></button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="studio">
+        <header class="topbar">
+          <label class="search"><span>⌕</span><input type="search" placeholder="Search your workspace" aria-label="Search your workspace" /></label>
+          <div class="topbar-right"><span class="connected"><i></i> CHANNEL CONNECTED</span><button class="icon-button" aria-label="Notifications">♧<b></b></button><a class="help-link" href="#help">Help</a><span class="avatar">AM</span></div>
+        </header>
+
+        <section class="page-heading">
+          <div><p class="eyebrow">YOUR CREATOR WORKSPACE</p><h1>Content Studio</h1><p class="subheading">Plan your next video. CreatorAI can take it from script to finished video.</p></div>
+          <button class="primary-button" id="new-video"><span>＋</span> Create a new video</button>
+        </section>
+
+        <section class="job-panel hidden" id="job-panel" aria-live="polite"></section>
+
+        <section class="stats-row" aria-label="Studio overview">
+          <article class="stat-card"><span class="stat-icon lavender">▤</span><span><small>IN PROGRESS</small><b>02 <em>sample videos</em></b></span><span class="stat-trend">↗</span></article>
+          <article class="stat-card"><span class="stat-icon mint">◷</span><span><small>READY TO REVIEW</small><b>01 <em>sample script</em></b></span><span class="stat-trend green">●</span></article>
+          <article class="stat-card"><span class="stat-icon peach">✓</span><span><small>PUBLISHED THIS MONTH</small><b>04 <em>sample videos</em></b></span><span class="stat-trend">↗</span></article>
+          <article class="tip-card"><span class="sparkle">✳</span><span><b>A little progress, every week.</b><small>Your next video is one good idea away.</small></span></article>
+        </section>
+
+        <section class="studio-grid">
+          <article class="panel calendar-panel">
+            <div class="panel-heading"><div><h2>Your video pipeline</h2><p>Everything you’re creating, in one place.</p></div><button class="quiet-button">This month <span>⌄</span></button></div>
+            <div class="pipeline-summary"><span class="pipeline-dot purple"></span><span><b>2 videos in progress</b><small>One script ready for your review</small></span><button class="text-button" id="open-review">Review script <span>→</span></button></div>
+            <div class="week-strip"><span><small>MON</small><b>08</b></span><span><small>TUE</small><b>09</b></span><span class="today"><small>WED</small><b>10</b></span><span><small>THU</small><b>11</b></span><span><small>FRI</small><b>12</b></span><span><small>SAT</small><b>13</b></span><span><small>SUN</small><b>14</b></span></div>
+            <div class="video-list">
+              <div class="video-row"><div class="mini-art art-sunrise"><span>✦</span></div><div class="video-info"><small>SHORTS · SCRIPT READY</small><b>A simple morning routine that works</b><span>Created today · 45 sec</span></div><span class="status-pill ready">Review</span><button class="row-more" aria-label="More options">•••</button></div>
+              <div class="video-row"><div class="mini-art art-lilac"><span>◌</span></div><div class="video-info"><small>LONG-FORM · IN PROGRESS</small><b>Small habits, lasting change</b><span>Video generation · About 4 min</span></div><span class="status-pill progress">Making video</span><button class="row-more" aria-label="More options">•••</button></div>
+              <div class="video-row"><div class="mini-art art-mint"><span>↗</span></div><div class="video-info"><small>SHORTS · IDEA</small><b>3 ways to make your day feel lighter</b><span>Planned for Friday</span></div><span class="status-pill draft">Idea</span><button class="row-more" aria-label="More options">•••</button></div>
+            </div>
+            <button class="outline-button full-width" id="view-all">View all content <span>→</span></button>
+          </article>
+          <aside class="right-column">
+            <article class="panel channel-panel"><div class="panel-heading"><div><h2>Your channel</h2><p>Connected and ready to go</p></div><span class="more">•••</span></div><div class="channel-identity"><div class="channel-avatar">ES</div><div><b>Everyday Stories</b><span>@everydaystories</span></div><span class="channel-check">✓</span></div><div class="channel-stats"><span><small>SUBSCRIBERS</small><b>8,420</b></span><span><small>YOUR NICHE</small><b>Lifestyle</b></span></div><button class="outline-button full-width">Channel settings <span>→</span></button></article>
+            <article class="automation-card"><div class="automation-head"><span class="automation-icon">✳</span><span class="on-badge"><i></i> ON</span></div><h2>Your weekly rhythm</h2><p>CreatorAI finds ideas for your channel and prepares them for your review.</p><div class="rhythm"><span>Next idea research</span><b>Thursday, Dec 11</b></div><button class="automation-link">Manage automation <span>→</span></button></article>
+          </aside>
+        </section>
+        <footer class="page-footer"><span>Interactive UI preview · workspace content is sample data.</span><span>You stay in control <span class="footer-dot">·</span> <a href="#feedback">Share feedback ↗</a></span></footer>
+      </main>
+
+      <main class="main-content cinematic-page hidden" id="cinematic-studio">
+        <header class="cinematic-topbar"><a class="cinematic-mark" href="#cinematic-studio"><span>✳</span> CREATORAI <i> / </i> PRODUCTION LAB</a><div class="cinematic-top-actions"><span class="engine-state"><i></i> ENGINE ONLINE</span><button class="cinematic-create" data-create-video>＋ New production</button></div></header>
+        <section class="cinematic-experience" id="cinematic-experience">
+          <div class="cinematic-intro"><div><p class="cinematic-eyebrow"><i></i> AUTONOMOUS VIDEO PRODUCTION</p><h1>From first idea<br />to <span>final frame.</span></h1><p class="cinematic-lede">One brief sets the whole production in motion. Watch your story move through the CreatorAI engine.</p><button class="cinematic-cta" data-create-video><span>✳</span> Start a production <b>↗</b></button></div><div class="intro-index"><span>01 / 04</span><i></i><small>THE PRODUCTION ENGINE</small></div></div>
+          <div class="cinematic-stage" id="cinematic-stage" aria-label="Photorealistic cinema camera assembly with scroll-driven exploded components">
+            <div class="stage-grid"></div><div class="stage-stars" aria-hidden="true"></div>
+            <div class="stage-heading"><span>CINEMA CAMERA <b>·</b> EXPLODED VIEW</span><span>GLB ASSET <i>●</i> 42 PARTS</span></div>
+            <div class="assembly-label label-optic"><i>01</i> OPTICAL CORE <span>ALIGNING</span></div>
+            <div class="assembly-label label-sensor"><i>02</i> IMAGE SENSOR <span>ACTIVE</span></div>
+            <div class="assembly-label label-shell"><i>03</i> CAMERA BODY <span>ASSEMBLING</span></div>
+            <div class="three-camera-scene" id="three-camera-scene" aria-hidden="true"></div>
+            <div class="exploded-camera" aria-hidden="true">
+              <div class="camera-core"><div class="core-top"><span>CREATORAI</span><i>●</i></div><div class="core-mount"></div><div class="core-grill"></div><div class="core-bottom"><i></i><i></i><i></i></div></div>
+              <div class="cam-part camera-top-cap"><i class="cap-eye"></i><span>AI / 01</span><b></b></div>
+              <div class="cam-part camera-left-shell"><i class="shell-grip"></i><span>REC</span><b></b></div>
+              <div class="cam-part camera-right-shell"><div class="screen-glass"><i></i><b>MEDIA<br />ENGINE</b></div><span class="side-port"></span></div>
+              <div class="cam-part camera-bottom-plate"><i></i><i></i><i></i><span>FRAME / 01</span></div>
+              <div class="cam-part camera-sensor"><i></i><span>4K</span></div>
+              <div class="cam-part camera-shutter"><i></i><i></i><i></i><b></b></div>
+              <div class="cam-part camera-lens"><i class="lens-barrel"></i><i class="lens-ring-a"></i><i class="lens-ring-b"></i><i class="lens-glass-front"><b>✳</b></i><span>50 MM · F1.8</span></div>
+              <div class="cam-part camera-dial"><i></i><b>◉</b></div>
+              <div class="cam-part camera-top-button"><i></i></div>
+              <div class="cam-part camera-flash"><i></i></div>
+              <i class="cam-screw screw-one" style="--dx:-240px;--dy:-95px;--dz:130px"></i><i class="cam-screw screw-two" style="--dx:235px;--dy:-110px;--dz:110px"></i>
+              <i class="cam-screw screw-three" style="--dx:-255px;--dy:95px;--dz:80px"></i><i class="cam-screw screw-four" style="--dx:260px;--dy:125px;--dz:135px"></i>
+              <i class="cam-screw screw-five" style="--dx:0px;--dy:-205px;--dz:90px"></i><i class="cam-screw screw-six" style="--dx:10px;--dy:205px;--dz:140px"></i>
+              <div class="assembly-axis axis-x"></div><div class="assembly-axis axis-y"></div>
+            </div>
+            <div class="stage-readout"><span>CAMERA BODY <b>42 PARTS</b></span><i>⟶</i><span>ASSEMBLED <b>READY</b></span></div>
+            <div class="stage-footer"><span><i></i> CAMERA MODEL READY</span><span>SCROLL TO ASSEMBLE <b>↓</b></span><span>BLACKMAGIC CINEMA</span></div>
+          </div>
+        </section>
+        <section class="cinematic-process"><div class="process-heading"><div><p class="cinematic-eyebrow"><i></i> YOUR IDEA, IN MOTION</p><h2>One brief. A complete first cut.</h2><p>CreatorAI handles the steps from script to rendered video. You stay in control of the idea and the final download.</p></div><button class="cinematic-cta compact" data-create-video>Create a video <b>↗</b></button></div>
+          <div class="process-rail"><div class="process-line"><i></i></div><article class="process-step"><span class="process-num">01</span><span class="process-icon">⌘</span><h3>Story</h3><p>Your topic becomes a script, then an editable shot-by-shot storyboard.</p><small>GROQ / OPENROUTER API</small></article><article class="process-step"><span class="process-num">02</span><span class="process-icon">◉</span><h3>Continuity</h3><p>A shared style guide keeps character looks, locations and props consistent.</p><small>SCENE CONTINUITY · SHARED</small></article><article class="process-step"><span class="process-num">03</span><span class="process-icon">▣</span><h3>Scene images</h3><p>Hosted API drawing programs become animated cartoon scenes with Python and FFmpeg.</p><small>HOSTED API · PYTHON · FFMPEG</small></article><article class="process-step"><span class="process-num">04</span><span class="process-icon">▶</span><h3>Final cut</h3><p>Scene clips, narration and captions are assembled into a downloadable MP4.</p><small>FFMPEG · MP4 DELIVERY</small></article></div>
+        </section>
+        <section class="cinematic-job-panel hidden" id="cinematic-job-panel" aria-live="polite"></section>
+        <footer class="cinematic-footer"><a class="cinematic-mark" href="#cinematic-studio"><span>✳</span> CREATORAI <i> / </i> PRODUCTION LAB</a><span>Built for the stories you haven’t told yet.</span><button data-create-video>Start a production ↗</button></footer>
+      </main>
+    </div>
+    <main class="main-content animation-page hidden" id="animation-studio">
+      <header class="animation-topbar"><a class="animation-mark" href="#animation-studio"><span>◉</span> CREATORAI <i> / </i> ANIMATION LAB</a><span class="cpu-badge"><i></i> API + LOCAL RENDER</span></header>
+      <section class="animation-intro"><p class="eyebrow">A SEPARATE, CPU-RENDERED MODULE</p><h1>Build a cartoon short.</h1><p class="subheading">A hosted text API interprets each narration beat and draws a different scene from its subjects, setting, props, and action. Pillow and FFmpeg render the resulting animation locally.</p></section>
+      <div id="cpu-pipeline-react"></div>
+      <footer class="animation-footnote">Video frames are rendered locally. Hosted APIs create narration and scene art; local CPU rendering encodes the finished video.</footer>
+    </main>
+    <div id="react-root"></div>
+
+    <section id="api-key-gate" role="alertdialog" aria-modal="true" aria-labelledby="api-key-title">
+      <div class="api-key-card">
+        <span class="api-key-mark">✳</span>
+        <p class="eyebrow">HOSTED API ACCESS</p>
+        <h1 id="api-key-title">Checking API access</h1>
+        <p id="api-key-message">CreatorAI is checking the configured API keys.</p>
+        <div class="api-key-steps"><b>Required for this project</b><code>OPENROUTER_API_KEY</code><span>Add the key to the project’s <code>.env</code> file, then restart the backend.</span></div>
+        <button type="button" class="outline-button" onclick="window.location.reload()">Check again</button>
+      </div>
+    </section>
+
+    <div class="modal-backdrop hidden" id="flow-modal" role="dialog" aria-modal="true" aria-labelledby="flow-title"></div>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="./app.js"></script>
+    <script type="module" src="./cinematic-3d.js"></script>
+  </body>
+</html>

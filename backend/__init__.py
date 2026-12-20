@@ -1,0 +1,1 @@
+"""CreatorAI application package."""
